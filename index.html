@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>동물 매치3</title>
+<link rel="icon" href="index.icon.png">
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+<link rel="license" href="Godot.txt">
+<link rel="license" href="OFL.txt">
+<style>
+body{margin:0;overflow:hidden;touch-action:none;background:#204f46;color:#234e40;font:bold 18px system-ui}
+canvas{display:block;outline:0;width:100vw;height:100dvh}
+#loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:15px;text-align:center;background:linear-gradient(#e5f7fa,#fff6dc,#d7eabf)}
+progress{accent-color:#28715d}
+</style>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="loading"><img src="index.png" width="104" alt=""><div id="message">동물 친구들을 부르고 있어요</div><progress></progress></div>
+<script src="index.js"></script>
+<script>
+const bar=document.querySelector('progress');
+async function start(){
+  if(!window.WebAssembly || !Engine.isWebGLAvailable(2) || !Engine.isFetchAvailable()) throw Error("WebGL 2를 지원하는 브라우저로 열어 주세요.");
+  const engine=new Engine({executable:"index",canvas:document.querySelector("canvas"),canvasResizePolicy:2,focusCanvas:true,args:["--audio-driver","Dummy","--","--lang=ko"],fileSizes:{"index.wasm":39514754,"index.pck":1617148}});
+  await engine.startGame({onProgress(current,total){if(total){bar.max=total;bar.value=current}}});
+  document.querySelector("#loading").remove();
+}
+start().catch(e=>{bar.remove();document.querySelector("#message").textContent=String(e)});
+</script>
+</html>
+
