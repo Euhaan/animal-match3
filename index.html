@@ -21,7 +21,7 @@ progress{accent-color:#28715d}
 const bar=document.querySelector('progress');
 async function start(){
   if(!window.WebAssembly || !Engine.isWebGLAvailable(2) || !Engine.isFetchAvailable()) throw Error("WebGL 2를 지원하는 브라우저로 열어 주세요.");
-  const engine=new Engine({executable:"index",canvas:document.querySelector("canvas"),canvasResizePolicy:2,focusCanvas:true,args:["--audio-driver","Dummy","--","--lang=ko"],fileSizes:{"index.wasm":39514754,"index.pck":1617148}});
+  const engine=new Engine({executable:"index",canvas:document.querySelector("canvas"),canvasResizePolicy:2,focusCanvas:true,args:["--audio-driver","Dummy","--","--lang=ko"],fileSizes:{"index.wasm":39514754,"index.pck":1617228}});
   await engine.startGame({onProgress(current,total){if(total){bar.max=total;bar.value=current}}});
   document.querySelector("#loading").remove();
 }
